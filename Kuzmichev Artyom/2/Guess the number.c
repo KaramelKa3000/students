@@ -16,19 +16,21 @@ void clear_input() {
     while (getchar() != '\n'); // выбросить мусор до конца строки
 }
 
-int random(int from, int to) {
+int random_range(int from, int to) {
     srand((unsigned int)time(NULL));
     return from + rand() % (to - from + 1);
 }
 
 void first_mode() {
+    int count;
     int number, guess;
-    number = random(1, 1000);
+    number = random_range(1, 1000);
 
     printf("I set a number from 1 to 1000. Good luck :)\nYour guess >>> ");
     do {
         scanf("%d", &guess);
         clear_input();
+        count++;
 
         if (guess < number)
             printf("The set number is greater\n>>> ");
@@ -37,8 +39,8 @@ void first_mode() {
             printf("The set number is smaller\n>>> ");
         
         else if (guess == number) {
-            printf("Guessed! Press enter to enter the main menu\n");
-            scanf("%c");
+            printf("Guessed in %d tries! Press enter to enter the main menu\n", count);
+            getchar();
             break;
         }
 
@@ -48,6 +50,7 @@ void first_mode() {
 }
 
 void second_mode() {
+    int count;
     int number, guess;
     int minimum = 1;
     int maximum = 1000;
@@ -64,6 +67,7 @@ void second_mode() {
         guess = minimum + (maximum - minimum) / 2;
 
         printf("%d. Is it right? >>> ", guess);
+        count++;
 
         clear_input();
         switch (getchar()) {
@@ -76,9 +80,9 @@ void second_mode() {
                 break;
             
             case '=':
-                printf("Guessed! Press enter to enter the main menu\n");
+                printf("Guessed in %d tries! Press enter to enter the main menu\n", count);
                 clear_input();
-                scanf("%c");
+                getchar();
                 goto main_menu;
             
             default:
@@ -106,9 +110,10 @@ int main(void) {
                 break;
             
             default:
-                break;
+                goto close;
         }
     }
 
+    close:
     return 0;
 }
